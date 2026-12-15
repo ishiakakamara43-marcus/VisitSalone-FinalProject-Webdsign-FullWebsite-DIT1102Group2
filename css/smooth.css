@@ -1,0 +1,68 @@
+/* Visit Salone — motion layer. Motion only: no colours, fonts, sizes or layout.
+   To undo everything, remove the smooth.css and smooth.js lines from the pages. */
+
+/* Touch screens: respond at once, without the grey tap flash */
+a, button, summary, label, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --vs-out: cubic-bezier(.22, 1, .36, 1); }
+
+  /* ---------- page to page: the header stays still, the content cross-fades ---------- */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: vs-header; }
+  ::view-transition-old(root) { animation: vs-out .16s ease both; }
+  ::view-transition-new(root) { animation: vs-in .34s var(--vs-out) both; }
+  /* browsers without page-to-page transitions get a gentle entrance instead */
+  html.vs-enter main { animation: vs-fade .3s ease backwards; }
+
+  /* ---------- buttons: smooth states and a gentle press ---------- */
+  .btn { transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), opacity var(--ease), filter var(--ease), scale .18s var(--vs-out); }
+  .chip, .tablist [role="tab"], .pw-toggle, .modal-close, .lb-close, .lb-nav, .account-btn, .account-logout, .social-btn, .nav-toggle {
+    transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), opacity var(--ease), filter var(--ease), scale .18s var(--vs-out);
+  }
+  .btn:active:not(:disabled), button:active:not(:disabled), .social-link:active, summary:active { scale: .965; transition-duration: .06s; }
+  .gallery-tile, .destination-card, .feature-card { transition: transform .35s var(--vs-out), box-shadow .35s var(--vs-out), scale .18s var(--vs-out); }
+  .gallery-tile:active, .destination-card:active, .feature-card:active { scale: .985; }
+  .nav-list a { transition: background-color var(--ease), color var(--ease), scale .18s var(--vs-out); }
+  .nav-list a:active { scale: .96; }
+  a { transition: color var(--ease), text-decoration-color var(--ease); }
+  .account-menu a, .footer-links a { transition: background-color var(--ease), color var(--ease); }
+
+  /* ---------- menus, pop-ups and messages: ease in and out ---------- */
+  .account-menu, .modal, .lightbox, .toast, .hero-home .hero-search-results {
+    transition: opacity .2s ease, translate .28s var(--vs-out), display .2s allow-discrete;
+  }
+  .account-menu[hidden], .modal[hidden], .lightbox[hidden], .toast[hidden], .hero-home .hero-search-results[hidden] { opacity: 0; pointer-events: none; }
+  .account-menu[hidden], .hero-home .hero-search-results[hidden] { translate: 0 -8px; }
+  .toast[hidden] { translate: 0 12px; }
+  .modal-panel, .lb-figure { transition: translate .32s var(--vs-out), scale .32s var(--vs-out); }
+  .modal[hidden] .modal-panel, .lightbox[hidden] .lb-figure { translate: 0 14px; scale: .97; }
+  @starting-style {
+    .account-menu:not([hidden]), .modal:not([hidden]), .lightbox:not([hidden]), .toast:not([hidden]), .hero-home .hero-search-results:not([hidden]) { opacity: 0; }
+    .account-menu:not([hidden]), .hero-home .hero-search-results:not([hidden]) { translate: 0 -8px; }
+    .toast:not([hidden]) { translate: 0 12px; }
+    .modal:not([hidden]) .modal-panel, .lightbox:not([hidden]) .lb-figure { translate: 0 14px; scale: .97; }
+  }
+  .form-status:not([hidden]), .notice:not([hidden]), [role="tabpanel"]:not([hidden]), .danger-zone[open] > :not(summary) { animation: vs-drop .28s var(--vs-out) backwards; }
+  #dashboard:not([hidden]) { animation: vs-fade .3s ease backwards; }
+
+  /* mobile navigation drawer */
+  @media (max-width: 820px) {
+    .site-nav { transition: opacity .2s ease, translate .28s var(--vs-out), display .2s allow-discrete; opacity: 0; translate: 0 -8px; }
+    .site-nav.open { opacity: 1; translate: 0 0; }
+    @starting-style { .site-nav.open { opacity: 0; translate: 0 -8px; } }
+  }
+
+  /* ---------- cards settle in as they scroll into view (where supported) ---------- */
+  @supports (animation-timeline: view()) {
+    :is(.why-card, .exp-card, .service-card, .info-card, .destination-card, .gallery-tile, .feature-card):not(.reveal) {
+      animation: vs-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes vs-out { to { opacity: 0; } }
+@keyframes vs-in { from { opacity: 0; translate: 0 10px; } }
+@keyframes vs-fade { from { opacity: 0; } }
+@keyframes vs-drop { from { opacity: 0; translate: 0 -5px; } }
+@keyframes vs-rise { from { opacity: .35; translate: 0 18px; } }

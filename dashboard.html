@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account | Visit Salone</title>
+  <meta name="description" content="Your Visit Salone account: profile, tour requests and enquiries.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+  <meta name="theme-color" content="#123F32">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/smooth.css">
+  <script src="js/smooth.js"></script>
+  <script src="js/logo-config.js" defer></script>
+  <script src="js/logo.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Visit Salone home"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html" data-auth-link aria-current="page">My Account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="notice" id="auth-config-notice" role="alert" hidden>
+  <strong>Accounts are not connected yet.</strong> The site owner needs to add the Supabase URL and anon key in <code>js/config.js</code>. Nothing you type here is sent anywhere until then.
+</div>
+<div class="container dash-wrap">
+  <p id="dash-loading" class="empty-state">Loading your account…</p>
+  <div id="dashboard" class="dash-grid" hidden>
+    <aside class="contact-card acc-summary" aria-labelledby="h-profile">
+      <div class="acc-avatar-wrap"><span id="acc-avatar" class="avatar avatar-xl" aria-hidden="true"></span></div>
+      <h2 id="h-profile" class="acc-name"><span id="d-name"></span></h2>
+      <p class="acc-email" id="d-email"></p>
+      <p class="acc-since">Member since <span id="d-since"></span></p>
+      <div class="acc-photo-actions">
+        <input type="file" id="avatar-input" accept="image/jpeg,image/png,image/webp" hidden>
+        <button class="btn btn-sm" type="button" id="avatar-change">Change photo</button>
+        <button class="btn btn-sm btn-outline" type="button" id="avatar-remove" hidden>Remove photo</button>
+      </div>
+      <p class="form-status" id="avatar-status" role="status" aria-live="polite" hidden></p>
+      <hr class="divider">
+      <button class="btn btn-outline" type="button" data-logout>Log Out</button>
+    </aside>
+    <div class="dash-col">
+      <section class="contact-card" id="profile" aria-labelledby="h-name">
+        <h2 id="h-name">Profile</h2>
+        <p class="acc-section-lead">This is the name shown in the header and on your account.</p>
+        <form id="profile-form" novalidate>
+          <div class="form-field">
+            <label for="p-name">Account name</label>
+            <input type="text" id="p-name" name="p-name" autocomplete="name" maxlength="120" aria-describedby="p-name-error" required>
+            <p class="field-error" id="p-name-error"></p>
+          </div>
+          <button class="btn btn-sm" type="submit">Save Name</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+      <section class="contact-card" id="email" aria-labelledby="h-email">
+        <h2 id="h-email">Email address</h2>
+        <p class="notice" id="email-pending" hidden></p>
+        <p class="acc-hint" id="email-social" hidden></p>
+        <form id="email-form" novalidate>
+          <div class="form-field">
+            <label for="e-email">Email</label>
+            <input type="email" id="e-email" name="e-email" autocomplete="email" maxlength="254" aria-describedby="e-email-error" required>
+            <p class="field-error" id="e-email-error"></p>
+          </div>
+          <button class="btn btn-sm" type="submit">Update Email</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+      <section class="contact-card" id="security" aria-labelledby="h-pass">
+        <h2 id="h-pass">Password</h2>
+        <p class="acc-hint" id="password-social" hidden></p>
+        <form id="password-form" novalidate>
+          <div class="form-field">
+          <label for="c-password">Current password</label>
+          <div class="pw-wrap">
+            <input type="password" id="c-password" name="c-password" autocomplete="current-password" aria-describedby="c-password-error" required>
+            <button type="button" class="pw-toggle" data-target="c-password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="c-password-error"></p>
+        </div>
+          <div class="form-field">
+          <label for="n-password">New password</label>
+          <div class="pw-wrap">
+            <input type="password" id="n-password" name="n-password" autocomplete="new-password" aria-describedby="n-password-error" required>
+            <button type="button" class="pw-toggle" data-target="n-password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="n-password-error"></p>
+        </div>
+          <p class="field-hint">At least 8 characters, with letters and numbers.</p>
+          <div class="form-field">
+          <label for="n-confirm">Confirm new password</label>
+          <div class="pw-wrap">
+            <input type="password" id="n-confirm" name="n-confirm" autocomplete="new-password" aria-describedby="n-confirm-error" required>
+            <button type="button" class="pw-toggle" data-target="n-confirm" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="n-confirm-error"></p>
+        </div>
+          <button class="btn btn-sm" type="submit">Change Password</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+      <section class="contact-card" id="settings" aria-labelledby="h-settings">
+        <h2 id="h-settings">Account settings</h2>
+        <form id="settings-form" novalidate>
+          <div class="form-field check-field">
+            <label class="check"><input type="checkbox" id="s-notify" name="s-notify"><span>Send me travel updates and tips by email.</span></label>
+          </div>
+          <button class="btn btn-sm" type="submit">Save Settings</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <hr class="divider">
+        <details class="danger-zone">
+          <summary>Delete my account</summary>
+          <p>This permanently deletes your account, profile and photo. Tour requests and enquiries you already sent stay with Visit Salone but are no longer linked to you. This cannot be undone.</p>
+          <form id="delete-form" novalidate>
+            <div class="form-field">
+              <label for="x-confirm">Type DELETE to confirm</label>
+              <input type="text" id="x-confirm" name="x-confirm" autocomplete="off" aria-describedby="x-confirm-error" required>
+              <p class="field-error" id="x-confirm-error"></p>
+            </div>
+            <button class="btn btn-sm btn-danger" type="submit">Delete My Account</button>
+            <p class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </details>
+      </section>
+      <section class="contact-card" aria-labelledby="h-bookings">
+        <h2 id="h-bookings">Tour booking requests</h2>
+        <div id="bookings-box" aria-live="polite"><p class="empty-state">Loading…</p></div>
+        <p class="record-cta"><a class="btn btn-sm btn-gold" href="contact.html#booking">Request a tour</a></p>
+      </section>
+      <section class="contact-card" aria-labelledby="h-enq">
+        <h2 id="h-enq">My enquiries</h2>
+        <div id="enquiries-box" aria-live="polite"><p class="empty-state">Loading…</p></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></div>
+      <p>Discovering and promoting the destinations, culture, history, wildlife and natural beauty of Sierra Leone.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Freetown, Sierra Leone</p>
+      <p><a href="tel:+23275080744">+232 75 080 744</a></p>
+      <p><a href="mailto:elitemarcus2003@gmail.com">elitemarcus2003@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">&copy; 2026 Visit Salone. Discover the Beauty of Sierra Leone.</div>
+</footer>
+</body>
+</html>

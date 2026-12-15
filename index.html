@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit Salone | Discover the Beauty of Sierra Leone</title>
+  <meta name="description" content="Visit Salone helps travellers discover the beaches, wildlife, history and culture of Sierra Leone. Explore destinations and plan your trip.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+  <meta name="theme-color" content="#123F32">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/smooth.css">
+  <script src="js/smooth.js"></script>
+  <script src="js/logo-config.js" defer></script>
+  <script src="js/logo.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/destinations-data.js" defer></script>
+  <script src="js/home-search.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Visit Salone home"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" data-auth-link>Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO SECTION -->
+<section class="hero-home" aria-label="Discover Sierra Leone">
+
+    <!-- Background photograph -->
+    <img
+        class="hero-background"
+        src="images/hero/hero-sierra-leone.jpeg"
+        alt="Beautiful tropical coastline and palm trees in Sierra Leone"
+        loading="eager"
+        fetchpriority="high"
+    >
+    <!-- Transparent visual overlay -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Decorative sunlight -->
+    <div class="hero-sun" aria-hidden="true"></div>
+
+    <!-- Hero content -->
+    <div class="container hero-container">
+        <div class="hero-content">
+
+            <!-- Homepage destination search -->
+            <form class="hero-search" id="hero-search-form" role="search">
+                <label for="hero-q" class="sr-only">Search destinations</label>
+                <input type="search" id="hero-q" name="q" placeholder="Search for beautiful places…" autocomplete="off" aria-controls="hero-search-results" aria-describedby="hero-search-status">
+                <button type="submit" class="btn btn-gold">Search</button>
+            </form>
+            <section class="hero-search-results" id="hero-search-results" aria-live="polite" aria-label="Destination search results" hidden>
+                <p class="hero-search-status" id="hero-search-status"></p>
+                <div class="hero-search-result-list" id="hero-search-result-list"></div>
+            </section>
+
+            <span class="eyebrow">
+                NATURE <span>•</span> CULTURE <span>•</span> ADVENTURE
+            </span>
+
+            <h1>
+                Experience the Extraordinary Beauty of
+                <em>Sierra Leone.</em>
+            </h1>
+            <p>
+                From breathtaking tropical beaches and beautiful islands
+                to lush rainforests, rich cultural heritage and unforgettable
+                adventures, discover a destination waiting to be explored.
+                Your journey through Sierra Leone starts here.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-gold" href="destinations.html">
+                    Explore Destinations
+                </a>
+
+                <a class="btn btn-outline-light" href="contact.html">
+                    Plan Your Trip
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="hero-note-line"></span>
+                <span>Discover • Explore • Experience</span>
+            </div>
+
+        </div>
+    </div>
+    <!-- Decorative bottom landscape -->
+    <svg class="hero-hills"
+         viewBox="0 0 1440 180"
+         preserveAspectRatio="none"
+         aria-hidden="true">
+        <path
+            d="M0 100 Q250 20 480 100 T960 80 T1440 90 V180 H0Z"
+            fill="rgba(8,126,131,0.22)"
+        />
+        <path
+            d="M0 135 Q300 75 600 125 T1200 115 T1440 130 V180 H0Z"
+            fill="rgba(231,184,92,0.16)"
+        />
+    </svg>
+</section>
+
+  <!-- WHY VISIT -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Visit Sierra Leone</span>
+        <h2 id="why-title">A destination still waiting to be discovered</h2>
+        <p>From the Atlantic coastline to forested hills and historic towns, Sierra Leone offers travel that feels genuine and unhurried.</p>
+      </div>
+      <div class="card-grid grid-4">
+        <article class="why-card reveal">
+          <div class="icon-badge"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg></div>
+          <h3>Beaches &amp; Coastline</h3>
+          <p>Long Atlantic beaches and quiet island shores for swimming, surfing and sunsets.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="icon-badge teal"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg></div>
+          <h3>Wildlife &amp; Nature</h3>
+          <p>Forest reserves, river islands and sanctuaries home to chimpanzees, birds and marine life.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="icon-badge sand"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg></div>
+          <h3>History &amp; Heritage</h3>
+          <p>Historic towns and landmarks that tell the story of the region&rsquo;s past.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="icon-badge coral"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 2 8 8"></path><path d="m22 2-8 8"></path><ellipse cx="12" cy="9" rx="10" ry="5"></ellipse><path d="M7 13.4v7.9"></path><path d="M12 14v8"></path><path d="M17 13.4v7.9"></path><path d="M2 9v8a10 5 0 0 0 20 0V9"></path></svg></div>
+          <h3>Culture &amp; People</h3>
+          <p>Warm hospitality, lively markets, music and food that make every visit personal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DESTINATIONS -->
+  <section class="section section-alt" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Featured Destinations</span>
+        <h2 id="featured-title">Places worth the journey</h2>
+        <p>Start with these favourites, then explore the full destination guide.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- PHOTO SLOTS: save photos in images/destinations/ using the filenames below -->
+        <a class="feature-card reveal" href="destination-details.html?id=freetown">
+          <div class="image-container" data-label="Freetown"><img src="images/destinations/freetown.jpg" alt="Freetown, Sierra Leone" loading="lazy"></div>
+          <span class="card-name">Freetown</span><span class="card-cat">City &amp; Culture</span><span class="card-link">View details</span>
+        </a>
+        <a class="feature-card reveal" href="destination-details.html?id=turtle-islands">
+          <div class="image-container" data-label="Turtle Islands"><img src="images/destinations/turtle-islands.jpg" alt="Turtle Islands, Sierra Leone" loading="lazy"></div>
+          <span class="card-name">Turtle Islands</span><span class="card-cat">Wildlife</span><span class="card-link">View details</span>
+        </a>
+        <a class="feature-card reveal" href="destination-details.html?id=bonthe">
+          <div class="image-container" data-label="Bonthe"><img src="images/destinations/bonthe.jpg" alt="Bonthe, Sierra Leone" loading="lazy"></div>
+          <span class="card-name">Bonthe</span><span class="card-cat">History</span><span class="card-link">View details</span>
+        </a>
+        <a class="feature-card reveal" href="destination-details.html?id=kamberi-hills">
+          <div class="image-container" data-label="Kamberi Hills"><img src="images/destinations/kamberi-hills.jpg" alt="Kamberi Hills, Sierra Leone" loading="lazy"></div>
+          <span class="card-name">Kamberi Hills</span><span class="card-cat">Nature</span><span class="card-link">View details</span>
+        </a>
+      </div>
+      <p style="text-align:center;margin:2.5rem 0 0"><a class="btn btn-outline" href="destinations.html">See All Destinations</a></p>
+    </div>
+  </section>
+
+  <!-- POPULAR EXPERIENCES -->
+  <section class="section" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Popular Experiences</span>
+        <h2 id="exp-title">Things to do in Sierra Leone</h2>
+      </div>
+      <div class="card-grid grid-2">
+        <a class="exp-card reveal" href="destination-details.html?id=tacugama">
+          <div class="icon-badge"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg></div>
+          <div><h3>Visit a chimpanzee sanctuary</h3><p>See rescued chimpanzees in forest surroundings near Freetown on a guided visit.</p></div>
+        </a>
+        <a class="exp-card reveal" href="destination-details.html?id=turtle-islands">
+          <div class="icon-badge teal"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"></path><path d="M21 14 10 2 3 14h18Z"></path><path d="M10 2v16"></path></svg></div>
+          <div><h3>Take an island boat trip</h3><p>Travel by boat between quiet islands, fishing communities and conservation areas.</p></div>
+        </a>
+        <a class="exp-card reveal" href="destination-details.html?id=freetown">
+          <div class="icon-badge sand"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"></path><path d="M12 12v8a2 2 0 0 0 4 0"></path><path d="M12 2v1"></path></svg></div>
+          <div><h3>Relax on the beaches</h3><p>Spend a day on the Freetown peninsula&rsquo;s coastline with the sea at your feet.</p></div>
+        </a>
+        <a class="exp-card reveal" href="destination-details.html?id=bonthe">
+          <div class="icon-badge coral"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></div>
+          <div><h3>Walk through historic towns</h3><p>Explore the old streets and waterfront of Bonthe on foot at a gentle pace.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT INTRO -->
+  <section class="section section-alt" aria-labelledby="about-title">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">About Visit Salone</span>
+        <h2 id="about-title">Connecting travellers with Sierra Leone</h2>
+        <p>Visit Salone connects travellers with the natural beauty, rich culture and unique experiences of Sierra Leone. We promote tourism and support local communities by sharing trusted information about the places worth visiting.</p>
+        <ul class="checklist">
+          <li>Clear destination guides</li>
+          <li>Help planning tours and transport</li>
+          <li>A focus on community-friendly travel</li>
+        </ul>
+        <a class="btn" href="about.html">Learn More About Us</a>
+      </div>
+      <div class="panel-brand reveal">
+    <img
+        src="images/about/about-visit-salone.jpg"
+        alt="Discover the beauty and destinations of Sierra Leone"
+        loading="lazy"
+    >
+    <p>Promoting the destinations of Sierra Leone.</p>
+   </div>
+    </div>
+ </section>
+
+  <!-- FEATURED SERVICES -->
+  <section class="section" aria-labelledby="serv-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Services</span>
+        <h2 id="serv-title">Support for every step of your trip</h2>
+      </div>
+      <div class="card-grid grid-3">
+        <article class="why-card reveal">
+          <div class="icon-badge"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"></path><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"></path><path d="M10 20h4"></path><circle cx="16" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></div>
+          <h3>Tour Packages</h3><p>Itineraries that combine several destinations into one organised trip.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="icon-badge teal"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg></div>
+          <h3>Guided Tours</h3><p>Local guides who know the history, wildlife and culture of each place.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="icon-badge sand"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path><circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle></svg></div>
+          <h3>Transportation</h3><p>Help arranging transfers between the airport, towns and destinations.</p>
+        </article>
+      </div>
+      <p style="text-align:center;margin:2.5rem 0 0"><a class="btn btn-outline" href="services.html">View All Services</a></p>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+<section class="cta-band" aria-labelledby="cta-title">
+
+    <!-- Background Image -->
+    <img
+        class="cta-bg-image"
+        src="images/footer/footer-banner.jpg"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <!-- Transparent Dark Overlay -->
+    <div class="cta-overlay" aria-hidden="true"></div>
+    
+
+    <!-- CTA Content -->
+    <div class="container reveal cta-content">
+
+        <span class="cta-eyebrow">
+            YOUR SIERRA LEONE ADVENTURE STARTS HERE
+        </span>
+
+        <h2 id="cta-title">
+            Ready to see Sierra Leone for yourself?
+        </h2>
+
+        <p>
+            Tell us where you would like to go and we will help you plan the trip.
+        </p>
+        <div class="hero-actions">
+
+            <a class="btn btn-gold" href="contact.html">
+                Send a Tour Enquiry
+            </a>
+            <a class="btn btn-outline-light" href="destinations.html">
+                Browse Destinations
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></div>
+      <p>Discovering and promoting the destinations, culture, history, wildlife and natural beauty of Sierra Leone.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Freetown, Sierra Leone</p>
+      <p><a href="tel:+23275080744">+232 75 080 744</a></p>
+      <p><a href="mailto:elitemarcus2003@gmail.com">elitemarcus2003@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">&copy; 2026 Visit Salone. Discover the Beauty of Sierra Leone.</div>
+</footer>
+</body>
+</html>

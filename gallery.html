@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Visit Salone</title>
+  <meta name="description" content="Browse photos of Sierra Leone: beaches, islands, wildlife, landscapes, historical landmarks, culture and local experiences.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+  <meta name="theme-color" content="#123F32">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/smooth.css">
+  <script src="js/smooth.js"></script>
+  <script src="js/logo-config.js" defer></script>
+  <script src="js/logo.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Visit Salone home"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" data-auth-link>Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head gallery-head">
+    <div class="container">
+      <h1>Gallery</h1>
+      <p>A look at the beaches, islands, wildlife, landmarks and culture of Sierra Leone.</p>
+    </div>
+  </section>
+
+  <section class="container gallery-tools" aria-label="Filter photos">
+    <div class="chips" id="gallery-filters" role="group" aria-label="Filter photos by category"></div>
+    <p class="result-count" id="gallery-count" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="container" aria-label="Photo gallery">
+    <ul class="gallery-grid" id="gallery-grid"></ul>
+    <noscript><p>Please enable JavaScript to browse the gallery.</p></noscript>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand"><img class="site-logo" src="images/logo/visitsalone-logo-header.png" width="660" height="257" alt="Visit Salone"></div>
+      <p>Discovering and promoting the destinations, culture, history, wildlife and natural beauty of Sierra Leone.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Freetown, Sierra Leone</p>
+      <p><a href="tel:+23275080744">+232 75 080 744</a></p>
+      <p><a href="mailto:elitemarcus2003@gmail.com">elitemarcus2003@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">&copy; 2026 Visit Salone. Discover the Beauty of Sierra Leone.</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close image viewer"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous image"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg></button>
+  <div class="lb-stage">
+    <figure class="lb-figure">
+      <div class="image-container lb-image" data-label=""><img alt=""></div>
+      <figcaption class="lb-details"><div class="lb-description-block"><div class="lb-title-line"><strong id="lb-caption"></strong><small id="lb-category"></small></div><p id="lb-description"></p></div><span class="lb-count" id="lb-count" aria-live="polite"></span></figcaption>
+    </figure>
+  </div>
+  <button class="lb-nav lb-next" type="button" aria-label="Next image"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</body>
+</html>
