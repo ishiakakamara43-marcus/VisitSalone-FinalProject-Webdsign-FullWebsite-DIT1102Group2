@@ -151,3 +151,6 @@ When a visitor signs in or registers, the header's **Login** link is replaced by
 
 
 
+
+### Member 1 Contribution Record
+Homepage and About page development responsibility.
