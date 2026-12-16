@@ -75,6 +75,9 @@ Created for the VISITSALONE website project.
 - Deep links from other pages work: `contact.html?destination=<id>#booking` and `contact.html?service=<id>#enquiry`.
 - Success is shown only after the form service replies with a 2xx status. Failures, timeouts (15 s) and an unconfigured endpoint all show an honest error and keep what the visitor typed.
 - Duplicate protection: the button is disabled while sending, and an identical resend within 60 s is blocked. A hidden honeypot field drops simple bot submissions.
+  <img width="2120" height="1455" alt="Contact   Booking" src="https://github.com/user-attachments/assets/8bc79651-ee24-467b-99a9-43b9d88c8a99" />
+
+
 
 ### Connecting the email form service (required before messages are delivered)
 
@@ -126,6 +129,31 @@ When a visitor signs in or registers, the header's **Login** link is replaced by
 - `js/account.js` – header menu and the My Account page (name, photo, email, password, settings, delete account).
 - `supabase/account-update.sql` – **run once** in the Supabase SQL Editor (after `schema.sql`). Adds profile photo and settings columns, the `avatars` storage bucket with per-user policies, email sync, and the delete-account function.
 - Each member can only read and change their own profile row and their own photo folder (Row Level Security).
+- 
+<img width="2120" height="4673" alt="Home" src="https://github.com/user-attachments/assets/2703cf22-a609-4b4e-b46a-b5d5784c5d25" />
+
+<img width="2120" height="3048" alt="About" src="https://github.com/user-attachments/assets/cc6b1a45-8719-4930-8bf5-2102c52c5367" />
+
+<img width="2120" height="2704" alt="Destinations" src="https://github.com/user-attachments/assets/3d396574-2bc4-4126-99c6-ec46d1dc44e3" />
+
+<img width="2120" height="1830" alt="Services" src="https://github.com/user-attachments/assets/e69eaba5-5942-45e0-87f4-5973530d1ecc" />
+
+<img width="2120" height="1820" alt="Gallery" src="https://github.com/user-attachments/assets/73fdf921-00fd-4b13-b952-5d23c660cdcb" />
+
+<img width="2120" height="1400" alt="Sign In   Login" src="https://github.com/user-attachments/assets/4e925d94-5764-47d5-b7f7-49ee7783ec0f" />
+
+<img width="2120" height="1455" alt="Contact   Booking" src="https://github.com/user-attachments/assets/a18c3987-f226-45da-b773-efe1f4736ad6" />
+
+
+
+
+
+
+
+
+
+### Member 1 Contribution Record
+Homepage and About page development responsibility.
 
 ## Group Members and Contributions
 
