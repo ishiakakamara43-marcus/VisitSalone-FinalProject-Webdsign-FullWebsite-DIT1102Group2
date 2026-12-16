@@ -126,3 +126,9 @@ When a visitor signs in or registers, the header's **Login** link is replaced by
 - `js/account.js` – header menu and the My Account page (name, photo, email, password, settings, delete account).
 - `supabase/account-update.sql` – **run once** in the Supabase SQL Editor (after `schema.sql`). Adds profile photo and settings columns, the `avatars` storage bucket with per-user policies, email sync, and the delete-account function.
 - Each member can only read and change their own profile row and their own photo folder (Row Level Security).
+
+## Group Members and Contributions
+
+### Member 1 – Eugenia Maxwell
+- Developed the Homepage (index.html).
+- Developed the About page (about.html).
